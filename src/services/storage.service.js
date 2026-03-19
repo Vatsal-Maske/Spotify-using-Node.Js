@@ -7,7 +7,7 @@ const client = new ImageKit({
 
 async function uploadFile(file){
 
-    const result = await ImageKitClient.files.upload({
+    const result = await client.files.upload({
         file,
         fileName: `music-${Date.now()}`,
         folder: "spotify-clone"
