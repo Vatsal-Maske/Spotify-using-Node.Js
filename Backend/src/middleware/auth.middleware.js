@@ -1,3 +1,9 @@
+// request ke andar jo bhi data ata hai sab read kr sakter hai
+
+// request ke andar jo bhi data ata hai usee modify kr sakter hai
+
+// kisi bhi time par response send kar sakter hai
+
 const jwt = require("jsonwebtoken")
 
 
