@@ -4,32 +4,28 @@ const { uploadFile } = require("../services/storage.service")
 const jwt = require("jsonwebtoken")
 
 async function createMusic(req, res) {
-    // let token = req.cookies.token;
+    let token = req.cookies.token;
 
-    // // Also check Authorization header if cookie not found
-    // if (!token && req.headers.authorization) {
-    //     token = req.headers.authorization.split(" ")[1];
-    // }
+    // Also check Authorization header if cookie not found
+    if (!token && req.headers.authorization) {
+        token = req.headers.authorization.split(" ")[1];
+    }
 
-    // if (!token) {
-    //     return res.status(401).json({ message: "Unauthorized" })
-    // }
+    if (!token) {
+        return res.status(401).json({ message: "Unauthorized" })
+    }
 
-    // try {
-    //     const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY)
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY)
 
-    //     if (decoded.role !== "artist") {
-    //         return res.status(403).json({ message: "You dont have access to create an music" })
-    //     }
-
-
+        if (decoded.role !== "artist") {
+            return res.status(403).json({ message: "You dont have access to create an music" })
+        }
 
         const { title } = req.body;
         const file = req.file;
 
-
         const result = await uploadFile(file.buffer.toString("base64"))
-
 
         const music = await musicModel.create({
             uri: result.url,
@@ -46,7 +42,11 @@ async function createMusic(req, res) {
                 artist: music.artist
             }
         })
+    } catch (err) {
+        console.log(err)
+        return res.status(401).json({ message: "Unauthorized" })
     }
+}
 
     // catch (err) {
 
@@ -57,22 +57,22 @@ async function createMusic(req, res) {
 // }
 
 async function createAlbum(req, res) {
-    // let token = req.cookies.token;
+    let token = req.cookies.token;
 
-    // if (!token && req.headers.authorization) {
-    //     token = req.headers.authorization.split(" ")[1];
-    // }
+    if (!token && req.headers.authorization) {
+        token = req.headers.authorization.split(" ")[1];
+    }
 
-    // if (!token) {
-    //     return res.status(401).json({ message: "Unauthorized" })
-    // }
+    if (!token) {
+        return res.status(401).json({ message: "Unauthorized" })
+    }
 
-    // try {
-    //     const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY)
+    try {
+        const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY)
 
-    //     if (decoded.role != "artist") {
-    //         return res.status(403).json({ message: "You dont have access to create album" })
-    //     }
+        if (decoded.role != "artist") {
+            return res.status(403).json({ message: "You dont have access to create album" })
+        }
 
         const { title, musics } = req.body;
 
@@ -92,10 +92,10 @@ async function createAlbum(req, res) {
             }
         })
 
-    // } catch (err) {
-    //     console.log(err)
-    //     return res.status(401).json({ message: "Unauthorized" })
-    // }
+    } catch (err) {
+        console.log(err)
+        return res.status(401).json({ message: "Unauthorized" })
+    }
 }
 
 async function getAllMusic(req, res) {
